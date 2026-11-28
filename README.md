@@ -135,6 +135,31 @@ docker ps
 ```bash
 docker stop hidrasiku-container
 ```
+## 🧪 Pengujian Otomatis (Unit Testing)
+
+HidrasiKu dilengkapi dengan pengujian otomatis menggunakan modul `unittest` bawaan Python.
+
+Pengujian dilakukan untuk memastikan fungsi kalkulasi dan model hidrasi berjalan sesuai dengan yang diharapkan.
+
+### Menjalankan Pengujian
+
+Jalankan perintah berikut dari direktori utama proyek:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Hasil Pengujian
+
+Pengujian mencakup:
+- Perhitungan tambahan kebutuhan hidrasi berdasarkan aktivitas.
+- Perhitungan tambahan kebutuhan hidrasi berdasarkan suhu.
+- Penerapan polymorphism pada kalkulator hidrasi.
+- Pemeriksaan target dan jumlah gelas hidrasi.
+- Pencatatan gelas air yang telah diminum.
+- Pemeriksaan encapsulation pada model rencana hidrasi.
+
+**Hasil pengujian:** 10 dari 10 test berhasil dijalankan (`OK`).
 
 ## ⚠️ Catatan
 
