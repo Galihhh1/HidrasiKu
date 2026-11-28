@@ -1,3 +1,9 @@
+# Mengimpor StaticFiles untuk menyajikan file frontend melalui FastAPI
+from fastapi.staticfiles import StaticFiles
+
+# Middleware untuk mengatur akses komunikasi antara frontend dan backend
+from fastapi.middleware.cors import CORSMiddleware
+
 # Mengimpor uuid4 untuk membuat ID unik pada setiap rencana hidrasi
 from uuid import uuid4
 
@@ -27,6 +33,42 @@ app = FastAPI(
     title="HidrasiKu API",
     description="API untuk menghitung kebutuhan dan jadwal minum air harian.",
     version="1.0.0"
+)
+
+# ==========================================
+# KONFIGURASI CORS (CROSS-ORIGIN RESOURCE SHARING)
+# ==========================================
+
+# Mengizinkan frontend mengakses REST API HidrasiKu
+app.add_middleware(
+    CORSMiddleware,
+
+    # Daftar alamat frontend yang diizinkan
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+
+    # Tidak menggunakan autentikasi berbasis cookie
+    allow_credentials=False,
+
+    # Mengizinkan seluruh metode HTTP seperti GET dan POST
+    allow_methods=["*"],
+
+    # Mengizinkan seluruh header HTTP
+    allow_headers=["*"],
+)
+
+# ==========================================
+# KONFIGURASI STATIC FILES FRONTEND
+# ==========================================
+
+# Menyajikan file HTML, CSS, dan JavaScript
+# agar frontend dapat diakses melalui FastAPI
+app.mount(
+    "/frontend",
+    StaticFiles(directory="frontend", html=True),
+    name="frontend"
 )
 
 # Global handler untuk menangani kesalahan internal server
