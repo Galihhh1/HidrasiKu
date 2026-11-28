@@ -1,0 +1,17 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Environment Variables
+.env
+
+# IDE dan Editor
+.vscode/
+
+# Sistem Operasi
+.DS_Store
+Thumbs.db
