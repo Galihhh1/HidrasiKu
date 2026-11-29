@@ -1,7 +1,6 @@
-
 # 💧 HidrasiKu
 
-**HidrasiKu** adalah aplikasi REST API berbasis Python yang membantu pengguna menghitung kebutuhan hidrasi harian berdasarkan berat badan, tingkat aktivitas, dan suhu lingkungan. Aplikasi ini juga menyediakan jadwal minum air serta fitur pemantauan progres konsumsi air.
+**HidrasiKu** adalah aplikasi web berbasis Python yang membantu pengguna menghitung kebutuhan hidrasi harian berdasarkan berat badan, tingkat aktivitas, dan suhu lingkungan. Aplikasi ini dilengkapi dengan REST API menggunakan FastAPI serta antarmuka web interaktif untuk menampilkan jadwal minum dan memantau progres konsumsi air.
 
 ## 🎯 Tujuan Proyek
 
@@ -14,8 +13,28 @@ Membantu pengguna merencanakan konsumsi air harian secara lebih teratur melalui 
 - Membuat jadwal minum berdasarkan jam bangun dan tidur.
 - Mencatat jumlah gelas yang sudah diminum.
 - Memantau progres hidrasi harian.
+- Menyediakan dashboard web yang responsif.
 - Menyediakan REST API dengan dokumentasi Swagger UI.
 - Mendukung deployment menggunakan Docker.
+
+## 🛠️ Teknologi
+
+**Backend:**
+- Python 3.10
+- FastAPI
+- Pydantic
+- Uvicorn
+
+**Frontend:**
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+- Bootstrap Icons
+
+**Tools dan Deployment:**
+- Docker
+- Git dan GitHub
 
 ## 🛠️ Teknologi
 
@@ -108,6 +127,8 @@ Request Body:
 
 ## 🐳 Menjalankan dengan Docker
 
+HidrasiKu dapat dijalankan menggunakan Docker sehingga backend dan frontend dapat diakses melalui satu container.
+
 ### 1. Build Docker Image
 
 ```bash
@@ -122,7 +143,10 @@ docker run -d --name hidrasiku-container -p 8000:8000 hidrasiku
 
 ### 3. Akses Aplikasi
 
-http://localhost:8000/docs
+Setelah container berhasil berjalan, aplikasi dapat diakses melalui:
+
+- **Dashboard HidrasiKu:** http://localhost:8000/frontend/
+- **Dokumentasi REST API (Swagger UI):** http://localhost:8000/docs
 
 ### 4. Melihat Container yang Berjalan
 
@@ -130,10 +154,22 @@ http://localhost:8000/docs
 docker ps
 ```
 
-### 5. Menghentikan Container
+### 5. Melihat Log Container
+
+```bash
+docker logs --tail 30 hidrasiku-container
+```
+
+### 6. Menghentikan Container
 
 ```bash
 docker stop hidrasiku-container
+```
+
+### 7. Menghapus Container
+
+```bash
+docker rm hidrasiku-container
 ```
 ## 🧪 Pengujian Otomatis (Unit Testing)
 
