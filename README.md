@@ -6,9 +6,16 @@ NPM   : 2371020074
 
 Kelas : 7B
 
+
 ## Link Repository
 
-GitHub: 
+GitHub: https://github.com/Galihhh1/HidrasiKu
+
+
+## link google drive
+
+https://drive.google.com/drive/folders/1qW35tELVZWxX9Tgee1zCaM3toZwDfk8y?usp=drive_link
+
 
 
 ## 💧 HidrasiKu
